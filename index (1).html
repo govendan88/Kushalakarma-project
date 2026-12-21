@@ -1,0 +1,1420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kushalakarma | Handmade with Love. Shared with the World.</title>
+  <meta name="description" content="Kushalakarma connects local Indian artisans with customers who value authentic handmade craftsmanship." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@600;700&family=Recursive:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0,0&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #faf7f0;
+      --bg-alt: #f3f0ea;
+      --surface: #ffffff;
+      --border: #e5e2db;
+      --brand: #49372c;
+      --brand-dark: #27180f;
+      --accent: #94492c;
+      --accent-soft: #ffede7;
+      --text: #292929;
+      --muted: #5f5e59;
+      --success-bg: #e5f6d5;
+      --success-text: #121f0a;
+      --error: #a12a2a;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --container: 1280px;
+      --font-heading: 'Crimson Pro', Georgia, 'Times New Roman', serif;
+      --font-body: 'Recursive', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+    body {
+      font-family: var(--font-body);
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    img, svg { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+
+    .material-symbols-outlined {
+      font-family: 'Material Symbols Outlined';
+      font-weight: normal;
+      font-style: normal;
+      font-size: 18px;
+      line-height: 1;
+      letter-spacing: normal;
+      text-transform: none;
+      display: inline-block;
+      white-space: nowrap;
+      word-wrap: normal;
+      direction: ltr;
+      -webkit-font-feature-settings: 'liga';
+      font-feature-settings: 'liga';
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+    }
+
+    .container {
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .section { padding: 72px 0; }
+
+    .heading-2 {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 36px;
+      line-height: 1.2;
+      color: var(--brand);
+    }
+    .heading-3 {
+      font-family: var(--font-heading);
+      font-weight: 600;
+      font-size: 26px;
+      line-height: 1.25;
+      color: var(--brand);
+    }
+    .lead {
+      font-size: 17px;
+      color: var(--muted);
+      max-width: 672px;
+      margin-top: 14px;
+    }
+
+    /* Buttons & links */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 50px;
+      padding: 0 25px;
+      border-radius: 9999px;
+      border: 1px solid var(--brand);
+      background: var(--brand);
+      color: #fff;
+      font-weight: 600;
+      font-size: 15px;
+      transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn:hover { background: var(--brand-dark); }
+    .btn:focus-visible, .link:focus-visible, .nav-link:focus-visible, a:focus-visible, button:focus-visible, input:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--brand);
+    }
+    .btn-outline:hover { background: var(--accent-soft); color: var(--brand-dark); }
+    .btn-small { height: 40px; padding: 0 16px; font-size: 14px; }
+
+    .link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 15px;
+    }
+    .link:hover { text-decoration: underline; }
+
+    /* ========== SECTION 1: Sticky Navigation ========== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .logo-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      color: var(--accent);
+    }
+    .logo-text strong {
+      display: block;
+      font-family: var(--font-heading);
+      font-weight: 600;
+      font-size: 18px;
+      line-height: 18px;
+      color: var(--brand);
+    }
+    .logo-text span {
+      display: block;
+      font-size: 12px;
+      letter-spacing: 0.25px;
+      color: var(--muted);
+      line-height: 16px;
+    }
+    .primary-nav {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+    }
+    .nav-link {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text);
+      white-space: nowrap;
+    }
+    .nav-link:hover { color: var(--accent); }
+    .utility {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .icon-btn {
+      position: relative;
+      width: 40px;
+      height: 40px;
+      border: none;
+      background: transparent;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: var(--brand);
+    }
+    .icon-btn:hover { background: var(--accent-soft); }
+    .badge {
+      position: absolute;
+      top: -3px;
+      right: -4px;
+      min-width: 16px;
+      height: 16px;
+      padding: 0 4px;
+      border-radius: 9999px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      line-height: 16px;
+      text-align: center;
+    }
+    .btn-login {
+      height: 38px;
+      padding: 0 16px;
+      border-radius: 9999px;
+      border: 1px solid var(--brand);
+      background: transparent;
+      color: var(--brand);
+      font-weight: 600;
+      font-size: 14px;
+    }
+    .btn-login:hover { background: var(--accent-soft); }
+    .btn-seller {
+      height: 38px;
+      padding: 0 18px;
+      border-radius: 9999px;
+      border: none;
+      background: var(--brand);
+      color: #fff;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    .btn-seller:hover { background: var(--brand-dark); }
+    .menu-toggle { display: none; }
+
+    /* ========== SECTION 2: Hero ========== */
+    .hero { padding: 72px 0 80px; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 28px;
+      padding: 0 12px;
+      border-radius: 9999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .hero h1 {
+      margin-top: 24px;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 52px;
+      line-height: 1.1;
+      color: var(--brand);
+    }
+    .hero h1 span { display: block; }
+    .hero p.lead { margin-top: 24px; font-size: 18px; max-width: 580px; }
+    .hero-ctas {
+      margin-top: 32px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px 24px;
+    }
+    .hero-media {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .photo {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background:
+        radial-gradient(circle at 30% 30%, rgba(255,255,255,0.35), transparent 45%),
+        linear-gradient(135deg, #c98a5b 0%, #94492c 45%, #49372c 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,0.85);
+      text-align: center;
+      padding: 24px;
+      font-size: 14px;
+    }
+    .photo::after {
+      content: attr(data-label);
+      font-family: var(--font-heading);
+      font-size: 22px;
+      font-weight: 600;
+      line-height: 1.3;
+      max-width: 420px;
+    }
+    .hero-media .photo { height: 448px; }
+    .hero-caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 16px;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .hero-caption strong {
+      display: block;
+      font-family: var(--font-heading);
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--brand);
+      line-height: 1.2;
+    }
+    .hero-caption span { font-size: 14px; color: var(--muted); }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 32px;
+      padding: 0 12px;
+      border-radius: 9999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* ========== SECTION 3: Product Categories ========== */
+    .section-head { max-width: 672px; }
+    .categories-grid {
+      margin-top: 40px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .category-card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .category-card:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(73,55,44,0.08); }
+    .category-card .photo { height: 294px; border-radius: 0; }
+    .category-body { padding: 24px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .category-body p { font-size: 15px; color: var(--muted); min-height: 57px; }
+    .category-body .link { margin-top: auto; padding-top: 6px; }
+    .category-wide {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: 410px 1fr;
+      flex-direction: row;
+    }
+    .category-wide .photo { height: 100%; min-height: 306px; border-radius: 0; }
+    .category-wide .category-body { justify-content: center; padding: 40px; }
+    .category-wide .category-body p { min-height: 0; }
+
+    /* ========== SECTION 4: Featured Products ========== */
+    .featured-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .products-grid {
+      margin-top: 40px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+    .product-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .product-media { position: relative; }
+    .product-media .photo { height: 288px; border-radius: 0; }
+    .wishlist-btn {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255,255,255,0.95);
+      color: var(--brand);
+      display: grid;
+      place-items: center;
+    }
+    .wishlist-btn:hover { color: var(--accent); }
+    .product-info { padding: 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+    .product-info h3 {
+      font-family: var(--font-heading);
+      font-size: 22px;
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--brand);
+    }
+    .product-info .by { font-size: 14px; color: var(--muted); }
+    .product-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 6px;
+    }
+    .price { font-size: 18px; font-weight: 700; color: var(--brand-dark); }
+    .rating { display: inline-flex; align-items: center; gap: 4px; font-size: 14px; font-weight: 600; color: var(--muted); }
+    .rating .material-symbols-outlined { color: #c58a1d; font-size: 16px; }
+    .product-footer { padding: 0 16px 16px; }
+    .btn-cart { width: 100%; height: 40px; font-size: 14px; }
+
+    /* ========== SECTION 5: Meet Our Artisans ========== */
+    .artisans-grid {
+      margin-top: 40px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .artisan-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 25px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .artisan-top { display: flex; gap: 16px; align-items: center; }
+    .avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-heading);
+      font-size: 22px;
+      font-weight: 700;
+      color: #fff;
+      background: linear-gradient(135deg, #c98a5b, #49372c);
+    }
+    .artisan-top h3 { font-family: var(--font-heading); font-size: 22px; font-weight: 600; color: var(--brand); line-height: 1.25; }
+    .artisan-top .loc { font-size: 14px; color: var(--muted); }
+    .artisan-card p { font-size: 15px; color: var(--muted); }
+    .artisan-card .link { margin-top: auto; }
+    .callout {
+      margin-top: 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 33px;
+    }
+    .callout h3 { font-family: var(--font-heading); font-size: 26px; font-weight: 600; color: var(--brand); }
+    .callout p { font-size: 15px; color: var(--muted); margin-top: 8px; max-width: 648px; }
+
+    /* ========== SECTION 6: Why Choose ========== */
+    .why-grid {
+      margin-top: 40px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+    .why-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 25px;
+    }
+    .why-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      margin-bottom: 24px;
+    }
+    .why-icon .material-symbols-outlined { font-size: 26px; }
+    .why-card h3 { font-family: var(--font-heading); font-size: 22px; font-weight: 600; color: var(--brand); line-height: 1.25; margin-bottom: 10px; }
+    .why-card p { font-size: 15px; color: var(--muted); }
+
+    /* ========== SECTION 7: Become a Seller + FORM ========== */
+    .seller-section { padding: 72px 0; }
+    .seller-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+    .seller-media .photo { height: 100%; min-height: 419px; border-radius: 0; }
+    .seller-content { padding: 32px; }
+    .seller-content h2 { font-family: var(--font-heading); font-size: 36px; font-weight: 700; color: var(--brand); line-height: 1.2; }
+    .seller-content > p { margin-top: 14px; font-size: 16px; color: var(--muted); }
+    .checklist {
+      margin-top: 24px;
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px 24px;
+    }
+    .checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 15px;
+      color: var(--text);
+    }
+    .checklist .material-symbols-outlined { color: var(--accent); font-size: 18px; margin-top: 1px; }
+
+    .register-cta {
+      margin-top: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px 24px;
+    }
+    .register-cta .muted-link { font-size: 14px; color: var(--muted); }
+    .register-cta .muted-link a { color: var(--accent); font-weight: 600; }
+
+    .register-form {
+      margin-top: 28px;
+      padding-top: 24px;
+      border-top: 1px dashed var(--border);
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr auto;
+      gap: 16px;
+      align-items: end;
+    }
+    .field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+    .field label { font-size: 13px; font-weight: 600; color: var(--brand); }
+    .field input {
+      height: 46px;
+      padding: 0 14px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 15px;
+      width: 100%;
+    }
+    .field input::placeholder { color: #9b9892; }
+    .field input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(148,73,44,0.15); }
+    .field input.invalid { border-color: var(--error); }
+    .field .error-text { font-size: 12px; color: var(--error); min-height: 14px; }
+    .btn-submit {
+      height: 46px;
+      padding: 0 22px;
+      border-radius: 9999px;
+      border: none;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 600;
+      font-size: 15px;
+      white-space: nowrap;
+    }
+    .btn-submit:hover { background: #7a3a22; }
+    .btn-submit:disabled { opacity: 0.6; cursor: not-allowed; }
+    .form-status {
+      grid-column: 1 / -1;
+      display: none;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .form-status.show { display: block; }
+    .form-status.success { background: var(--success-bg); color: var(--success-text); }
+    .form-status.error { background: #fbe9e9; color: var(--error); }
+
+    /* ========== SECTION 8: Reviews ========== */
+    .reviews-grid {
+      margin-top: 40px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .review-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 25px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .stars { display: flex; gap: 4px; color: #c58a1d; }
+    .stars .material-symbols-outlined { font-size: 16px; font-variation-settings: 'FILL' 1; }
+    .review-card blockquote {
+      font-family: var(--font-heading);
+      font-size: 19px;
+      font-style: italic;
+      line-height: 1.5;
+      color: var(--brand-dark);
+      flex: 1;
+    }
+    .reviewer {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+    .reviewer .avatar { width: 44px; height: 44px; font-size: 16px; }
+    .reviewer strong { display: block; font-size: 15px; color: var(--brand); }
+    .reviewer span { font-size: 13px; color: var(--muted); }
+    .note { margin-top: 20px; font-size: 13px; color: var(--muted); font-style: italic; }
+
+    /* ========== SECTION 9: Final CTA ========== */
+    .final-cta { padding: 72px 0; text-align: center; }
+    .final-cta h2 { font-family: var(--font-heading); font-size: 36px; font-weight: 700; color: var(--brand); line-height: 1.2; }
+    .final-cta p { margin: 16px auto 0; max-width: 640px; font-size: 16px; color: var(--muted); }
+    .final-actions {
+      margin-top: 32px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 16px 24px;
+      flex-wrap: wrap;
+    }
+
+    /* ========== SECTION 10: Footer ========== */
+    .site-footer {
+      background: var(--bg-alt);
+      border-top: 1px solid var(--border);
+      padding: 48px 0 24px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1fr;
+      gap: 32px;
+    }
+    .footer-brand p { margin-top: 16px; font-size: 14px; color: var(--muted); max-width: 384px; }
+    .socials { display: flex; gap: 8px; margin-top: 20px; }
+    .socials a {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--border);
+      color: var(--brand);
+      background: var(--surface);
+    }
+    .socials a:hover { color: var(--accent); }
+    .socials svg { width: 16px; height: 16px; fill: currentColor; }
+    .footer-col h3 { font-family: var(--font-heading); font-size: 20px; font-weight: 600; color: var(--brand); margin-bottom: 14px; }
+    .footer-col ul { list-style: none; display: grid; gap: 10px; }
+    .footer-col a, .footer-col li { font-size: 14px; color: var(--muted); }
+    .footer-col a:hover { color: var(--accent); }
+    .footer-bottom {
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .footer-bottom nav { display: flex; gap: 20px; }
+    .footer-bottom a:hover { color: var(--accent); }
+
+    /* ========== RESPONSIVE ========== */
+    @media (max-width: 1100px) {
+      .primary-nav { gap: 16px; }
+      .nav-link { font-size: 14px; }
+      .products-grid { grid-template-columns: repeat(2, 1fr); }
+      .why-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 980px) {
+      .primary-nav {
+        position: absolute;
+        top: 80px;
+        left: 0;
+        right: 0;
+        background: var(--bg);
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 8px 24px;
+        display: none;
+      }
+      .primary-nav.open { display: flex; }
+      .primary-nav .nav-link { padding: 12px 0; border-bottom: 1px solid var(--border); }
+      .menu-toggle { display: grid; }
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 44px; }
+      .hero-media .photo { height: 380px; }
+      .categories-grid { grid-template-columns: repeat(2, 1fr); }
+      .category-wide { grid-template-columns: 1fr; }
+      .category-wide .photo { min-height: 260px; height: 260px; }
+      .artisans-grid { grid-template-columns: 1fr 1fr; }
+      .seller-grid { grid-template-columns: 1fr; }
+      .seller-media .photo { min-height: 260px; height: 260px; }
+      .register-form { grid-template-columns: 1fr 1fr; }
+      .btn-submit { grid-column: 1 / -1; width: 100%; }
+      .reviews-grid { grid-template-columns: 1fr 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 720px) {
+      .container, .nav-inner { padding: 0 16px; }
+      .section, .seller-section, .hero, .final-cta { padding: 52px 0; }
+      .nav-inner { height: 72px; }
+      .primary-nav { top: 72px; }
+      .heading-2, .seller-content h2, .final-cta h2 { font-size: 30px; }
+      .hero h1 { font-size: 36px; }
+      .hero p.lead { font-size: 16px; }
+      .hero-ctas { flex-direction: column; align-items: stretch; }
+      .hero-ctas .btn, .hero-ctas .link { justify-content: center; }
+      .btn-login { display: none; }
+      .btn-seller { display: none; }
+      .categories-grid, .products-grid, .artisans-grid, .why-grid, .reviews-grid { grid-template-columns: 1fr; }
+      .category-body p { min-height: 0; }
+      .callout { padding: 24px; }
+      .checklist { grid-template-columns: 1fr; }
+      .seller-content { padding: 24px; }
+      .register-form { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; }
+    }
+
+    @media (max-width: 420px) {
+      .logo-text span { display: none; }
+      .utility .icon-btn { width: 36px; }
+      .hero h1 { font-size: 32px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========== SECTION 1: Sticky Navigation Bar ========== -->
+  <header class="site-header" id="top">
+    <div class="nav-inner">
+      <a href="#top" class="logo" aria-label="Kushalakarma home">
+        <span class="logo-mark" aria-hidden="true">
+          <span class="material-symbols-outlined">palette</span>
+        </span>
+        <span class="logo-text">
+          <strong>Kushalakarma</strong>
+          <span>Handcrafted India</span>
+        </span>
+      </a>
+
+      <nav class="primary-nav" id="primaryNav" aria-label="Primary navigation">
+        <a href="#top" class="nav-link">Home</a>
+        <a href="#categories" class="nav-link">Shop</a>
+        <a href="#categories" class="nav-link">Categories</a>
+        <a href="#artisans" class="nav-link">Meet Our Artisans</a>
+        <a href="#why" class="nav-link">About Us</a>
+        <a href="#register" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="utility">
+        <button class="icon-btn" aria-label="Search handicrafts, categories, and artisans">
+          <span class="material-symbols-outlined">search</span>
+        </button>
+        <button class="icon-btn" aria-label="Open wishlist">
+          <span class="material-symbols-outlined">favorite</span>
+          <span class="badge">1</span>
+        </button>
+        <button class="icon-btn" aria-label="Open shopping cart">
+          <span class="material-symbols-outlined">shopping_bag</span>
+          <span class="badge">1</span>
+        </button>
+        <button class="btn-login" type="button">Login</button>
+        <button class="btn-seller" type="button" onclick="document.getElementById('register').scrollIntoView()">Become a Seller</button>
+        <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">
+          <span class="material-symbols-outlined">menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ========== SECTION 2: Hero ========== -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">
+            <span class="material-symbols-outlined">verified</span>
+            Direct from Artisan Studios
+          </span>
+          <h1>
+            <span>Handmade with Love.</span>
+            <span>Shared with the World.</span>
+          </h1>
+          <p class="lead">
+            Discover beautiful handmade creations crafted by talented local artisans. Shop unique products, celebrate traditional craftsmanship and support the hands behind every creation.
+          </p>
+          <div class="hero-ctas">
+            <a href="#categories" class="link">
+              Explore Handicrafts
+              <span class="material-symbols-outlined">arrow_forward</span>
+            </a>
+            <a href="#register" class="btn">Become an Artisan</a>
+          </div>
+        </div>
+
+        <div class="hero-media">
+          <div class="photo" role="img" aria-label="Indian master potter shaping a terracotta vessel on a wheel surrounded by handmade crafts" data-label="Indian master potter shaping a terracotta vessel on a wheel"></div>
+          <div class="hero-caption">
+            <div>
+              <strong>Kutch, Jaipur, Saharanpur &amp; beyond</strong>
+              <span>Every piece has a maker behind it.</span>
+            </div>
+            <span class="pill">
+              <span class="material-symbols-outlined">verified</span>
+              Authentic Craft
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SECTION 3: Product Categories ========== -->
+    <section class="section" id="categories">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="heading-2">Explore Our Handcrafted Collections</h2>
+          <p class="lead">From traditional treasures to modern handmade essentials, discover something special in every collection.</p>
+        </div>
+
+        <div class="categories-grid">
+          <a href="#categories" class="category-card">
+            <div class="photo" role="img" aria-label="Handcrafted terracotta and glazed pottery vessels" data-label="Handcrafted terracotta and glazed pottery vessels"></div>
+            <div class="category-body">
+              <h3 class="heading-3">Pottery &amp; Ceramics</h3>
+              <p>Wheel-thrown terracotta vases, kulhads, and hand-painted stoneware.</p>
+              <span class="link">Explore category <span class="material-symbols-outlined">arrow_forward</span></span>
+            </div>
+          </a>
+
+          <a href="#categories" class="category-card">
+            <div class="photo" role="img" aria-label="Traditional Indian hand-carved rosewood and teakwood sculptures" data-label="Traditional Indian hand-carved rosewood and teakwood sculptures"></div>
+            <div class="category-body">
+              <h3 class="heading-3">Wooden Crafts</h3>
+              <p>Intricately carved rosewood sculptures, trays, and heirloom keepsakes.</p>
+              <span class="link">Explore category <span class="material-symbols-outlined">arrow_forward</span></span>
+            </div>
+          </a>
+
+          <a href="#categories" class="category-card">
+            <div class="photo" role="img" aria-label="Folded Indian handloom cotton and ikat woven textiles" data-label="Folded Indian handloom cotton and ikat woven textiles"></div>
+            <div class="category-body">
+              <h3 class="heading-3">Handloom &amp; Textiles</h3>
+              <p>Naturally dyed cotton weaves, ikat throws, and block-printed linens.</p>
+              <span class="link">Explore category <span class="material-symbols-outlined">arrow_forward</span></span>
+            </div>
+          </a>
+
+          <a href="#categories" class="category-card">
+            <div class="photo" role="img" aria-label="Handmade Indian beaded and terracotta jewellery on cotton fabric" data-label="Handmade Indian beaded and terracotta jewellery"></div>
+            <div class="category-body">
+              <h3 class="heading-3">Handmade Jewellery</h3>
+              <p>Hand-strung glass beads, kiln-fired terracotta pendants, and brass earrings.</p>
+              <span class="link">Explore category <span class="material-symbols-outlined">arrow_forward</span></span>
+            </div>
+          </a>
+
+          <a href="#categories" class="category-card">
+            <div class="photo" role="img" aria-label="Handwoven Indian bamboo and cane storage baskets and lampshades" data-label="Handwoven Indian bamboo and cane storage baskets and lampshades"></div>
+            <div class="category-body">
+              <h3 class="heading-3">Bamboo &amp; Cane Crafts</h3>
+              <p>Sustainable handwoven baskets, lamp shades, and airy utility organizers.</p>
+              <span class="link">Explore category <span class="material-symbols-outlined">arrow_forward</span></span>
+            </div>
+          </a>
+
+          <a href="#categories" class="category-card">
+            <div class="photo" role="img" aria-label="Curated Indian handmade home decor with brass diya and terracotta wall art" data-label="Curated Indian handmade home decor with brass diya and terracotta wall art"></div>
+            <div class="category-body">
+              <h3 class="heading-3">Home Decor</h3>
+              <p>Warm accents, brass diyas, wall hangings, and handcrafted planters.</p>
+              <span class="link">Explore category <span class="material-symbols-outlined">arrow_forward</span></span>
+            </div>
+          </a>
+
+          <a href="#categories" class="category-card category-wide">
+            <div class="photo" role="img" aria-label="Hand-carved Indian sandstone and soapstone statues" data-label="Hand-carved Indian sandstone and soapstone statues"></div>
+            <div class="category-body">
+              <h3 class="heading-3">Stone Carved Statues</h3>
+              <p>Hand-chiselled sandstone, marble, and soapstone sculptures crafted by heritage stone carvers for gardens, altars, and living spaces.</p>
+              <span class="link">Explore category <span class="material-symbols-outlined">arrow_forward</span></span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SECTION 4: Featured Products ========== -->
+    <section class="section" id="products" style="padding-top: 0;">
+      <div class="container">
+        <div class="featured-head">
+          <div class="section-head">
+            <h2 class="heading-2">Handpicked Just for You</h2>
+            <p class="lead">Explore unique creations made with creativity, patience and passion.</p>
+          </div>
+          <a href="#products" class="btn btn-outline">View All Products</a>
+        </div>
+
+        <div class="products-grid">
+          <article class="product-card">
+            <div class="product-media">
+              <a href="#products" aria-label="Handmade Terracotta Vase">
+                <div class="photo" role="img" aria-label="Handmade Terracotta Vase" data-label="Handmade Terracotta Vase"></div>
+              </a>
+              <button class="wishlist-btn" aria-label="Save Handmade Terracotta Vase to wishlist">
+                <span class="material-symbols-outlined">favorite</span>
+              </button>
+            </div>
+            <div class="product-info">
+              <h3>Handmade Terracotta Vase</h3>
+              <span class="by">by Ramesh Prajapati</span>
+              <div class="product-meta">
+                <span class="price">₹599</span>
+                <span class="rating"><span class="material-symbols-outlined">star</span>4.9</span>
+              </div>
+            </div>
+            <div class="product-footer">
+              <button class="btn btn-cart">Add to Cart</button>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-media">
+              <a href="#products" aria-label="Traditional Wooden Sculpture">
+                <div class="photo" role="img" aria-label="Traditional Wooden Sculpture" data-label="Traditional Wooden Sculpture"></div>
+              </a>
+              <button class="wishlist-btn" aria-label="Save Traditional Wooden Sculpture to wishlist">
+                <span class="material-symbols-outlined">favorite</span>
+              </button>
+            </div>
+            <div class="product-info">
+              <h3>Traditional Wooden Sculpture</h3>
+              <span class="by">by Arjun Vishwakarma</span>
+              <div class="product-meta">
+                <span class="price">₹899</span>
+                <span class="rating"><span class="material-symbols-outlined">star</span>4.8</span>
+              </div>
+            </div>
+            <div class="product-footer">
+              <button class="btn btn-cart">Add to Cart</button>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-media">
+              <a href="#products" aria-label="Handmade Beaded Jewellery">
+                <div class="photo" role="img" aria-label="Handmade Beaded Jewellery" data-label="Handmade Beaded Jewellery"></div>
+              </a>
+              <button class="wishlist-btn" aria-label="Save Handmade Beaded Jewellery to wishlist">
+                <span class="material-symbols-outlined">favorite</span>
+              </button>
+            </div>
+            <div class="product-info">
+              <h3>Handmade Beaded Jewellery</h3>
+              <span class="by">by Kavita Solanki</span>
+              <div class="product-meta">
+                <span class="price">₹399</span>
+                <span class="rating"><span class="material-symbols-outlined">star</span>4.9</span>
+              </div>
+            </div>
+            <div class="product-footer">
+              <button class="btn btn-cart">Add to Cart</button>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-media">
+              <a href="#products" aria-label="Handwoven Cotton Basket">
+                <div class="photo" role="img" aria-label="Handwoven Cotton Basket" data-label="Handwoven Cotton Basket"></div>
+              </a>
+              <button class="wishlist-btn" aria-label="Save Handwoven Cotton Basket to wishlist">
+                <span class="material-symbols-outlined">favorite</span>
+              </button>
+            </div>
+            <div class="product-info">
+              <h3>Handwoven Cotton Basket</h3>
+              <span class="by">by Meera Devi</span>
+              <div class="product-meta">
+                <span class="price">₹499</span>
+                <span class="rating"><span class="material-symbols-outlined">star</span>4.7</span>
+              </div>
+            </div>
+            <div class="product-footer">
+              <button class="btn btn-cart">Add to Cart</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SECTION 5: Meet Our Artisans ========== -->
+    <section class="section" id="artisans">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="heading-2">Meet the Hands Behind the Art</h2>
+          <p class="lead">Every handmade creation has a story. Meet the talented artisans who preserve traditional skills and turn creativity into beautiful products.</p>
+        </div>
+
+        <div class="artisans-grid">
+          <article class="artisan-card">
+            <div class="artisan-top">
+              <div class="avatar" role="img" aria-label="Ramesh Prajapati, terracotta potter from Kutch">RP</div>
+              <div>
+                <h3>Ramesh Prajapati</h3>
+                <span class="loc">Kutch, Gujarat</span>
+              </div>
+            </div>
+            <span class="pill">Terracotta &amp; Clay Pottery</span>
+            <p>A third-generation potter shaping breathable earthenware and geometric etched vases using natural riverbank clay.</p>
+            <a href="#artisans" class="link">View Profile <span class="material-symbols-outlined">arrow_forward</span></a>
+          </article>
+
+          <article class="artisan-card">
+            <div class="artisan-top">
+              <div class="avatar" role="img" aria-label="Meera Devi, handloom weaver from Jaipur">MD</div>
+              <div>
+                <h3>Meera Devi</h3>
+                <span class="loc">Jaipur, Rajasthan</span>
+              </div>
+            </div>
+            <span class="pill">Handloom &amp; Woven Baskets</span>
+            <p>Weaving unbleached cotton textiles and sturdy home baskets dyed with madder root, indigo, and pomegranate peel.</p>
+            <a href="#artisans" class="link">View Profile <span class="material-symbols-outlined">arrow_forward</span></a>
+          </article>
+
+          <article class="artisan-card">
+            <div class="artisan-top">
+              <div class="avatar" role="img" aria-label="Arjun Vishwakarma, woodcarving artisan from Saharanpur">AV</div>
+              <div>
+                <h3>Arjun Vishwakarma</h3>
+                <span class="loc">Saharanpur, Uttar Pradesh</span>
+              </div>
+            </div>
+            <span class="pill">Traditional Woodcarving</span>
+            <p>Crafting fine sheesham and rosewood sculptures with hand chisels, finished exclusively with natural beeswax.</p>
+            <a href="#artisans" class="link">View Profile <span class="material-symbols-outlined">arrow_forward</span></a>
+          </article>
+        </div>
+
+        <div class="callout">
+          <div>
+            <h3>Are you an artisan? Share your talent with the world.</h3>
+            <p>Set up your digital storefront in minutes and sell directly to craft lovers across India.</p>
+          </div>
+          <a href="#register" class="btn">Join as an Artisan</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SECTION 6: Why Choose Kushalakarma ========== -->
+    <section class="section" id="why" style="padding-top: 0;">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="heading-2">Why Choose Kushalakarma?</h2>
+          <p class="lead">Built around fairness, authenticity, and effortless discovery for both makers and collectors.</p>
+        </div>
+
+        <div class="why-grid">
+          <div class="why-card">
+            <div class="why-icon"><span class="material-symbols-outlined">verified</span></div>
+            <h3>Authentic Handmade Products</h3>
+            <p>Every product reflects the creativity and skills of local artisans.</p>
+          </div>
+          <div class="why-card">
+            <div class="why-icon"><span class="material-symbols-outlined">handshake</span></div>
+            <h3>Support Local Artisans</h3>
+            <p>Your purchase helps independent creators grow their businesses.</p>
+          </div>
+          <div class="why-card">
+            <div class="why-icon"><span class="material-symbols-outlined">palette</span></div>
+            <h3>Unique Creations</h3>
+            <p>Discover products that bring individuality and traditional beauty.</p>
+          </div>
+          <div class="why-card">
+            <div class="why-icon"><span class="material-symbols-outlined">local_shipping</span></div>
+            <h3>Easy &amp; Convenient Shopping</h3>
+            <p>Browse, save and purchase your favourite handmade products with ease.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SECTION 7: Become a Seller / Artisan Registration (with form) ========== -->
+    <section class="seller-section" id="register">
+      <div class="container">
+        <div class="seller-grid">
+          <div class="seller-media">
+            <div class="photo" role="img" aria-label="Artisan hands painting traditional motifs onto a handmade clay vessel" data-label="Artisan hands painting traditional motifs onto a handmade clay vessel"></div>
+          </div>
+
+          <div class="seller-content">
+            <h2>Your Art Deserves to Be Seen.</h2>
+            <p>Turn your passion into an opportunity. Join Kushalakarma, create your artisan profile, publish your handmade products and connect with customers who appreciate your work.</p>
+
+            <ul class="checklist">
+              <li><span class="material-symbols-outlined">check_circle</span>Create your own artisan profile.</li>
+              <li><span class="material-symbols-outlined">check_circle</span>Upload and publish handmade products.</li>
+              <li><span class="material-symbols-outlined">check_circle</span>Reach customers online.</li>
+              <li><span class="material-symbols-outlined">check_circle</span>Showcase your craftsmanship.</li>
+              <li><span class="material-symbols-outlined">check_circle</span>Manage your products and orders.</li>
+            </ul>
+
+            <div class="register-cta">
+              <a href="#register-form" class="btn">Register as an Artisan</a>
+              <p class="muted-link">Already registered? <a href="#top">Login here.</a></p>
+            </div>
+
+            <!-- Registration form: only Name, Email, Phone -->
+            <form id="registerForm" class="register-form" novalidate>
+              <div class="field">
+                <label for="name">Name</label>
+                <input type="text" id="name" name="name" placeholder="Your full name" autocomplete="name" required />
+                <span class="error-text" id="nameError"></span>
+              </div>
+              <div class="field">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required />
+                <span class="error-text" id="emailError"></span>
+              </div>
+              <div class="field">
+                <label for="phone">Phone</label>
+                <input type="tel" id="phone" name="phone" placeholder="+91 98765 43210" autocomplete="tel" required />
+                <span class="error-text" id="phoneError"></span>
+              </div>
+              <button type="submit" class="btn-submit" id="submitBtn">Register as an Artisan</button>
+              <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SECTION 8: Customer Reviews ========== -->
+    <section class="section" id="reviews" style="padding-top: 0;">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="heading-2">Stories from Happy Customers</h2>
+          <p class="lead">Sample customer testimonials (placeholder content to be replaced with verified buyer reviews).</p>
+        </div>
+
+        <div class="reviews-grid">
+          <article class="review-card">
+            <div class="stars" aria-label="5 out of 5 stars">
+              <span class="material-symbols-outlined">star</span><span class="material-symbols-outlined">star</span><span class="material-symbols-outlined">star</span><span class="material-symbols-outlined">star</span><span class="material-symbols-outlined">star</span>
+            </div>
+            <blockquote>"The terracotta vase arrived wrapped with such care. Knowing it was shaped by Ramesh in Kutch makes it the warmest piece in our living room."</blockquote>
+            <div class="reviewer">
+              <div class="avatar" role="img" aria-label="Ananya Sharma">AS</div>
+              <div>
+                <strong>Ananya Sharma</strong>
+                <span>Bengaluru · Sample Review</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <div class="stars" aria-label="5 out of 5 stars">
+              <span class="material-symbols-outlined">star</span><span class="material-symbols-outlined">star</span><span class="material-symbols-outlined">star</span><span class="material-symbols-outlined">star</span><span class="material-symbols-outlined">star</span>
+            </div>
+            <blockquote>"You can feel the hand-carved detail on the rosewood sculpture. Ordering was effortless, and the artisan story card inside was a thoughtful touch."</blockquote>
+            <div class="reviewer">
+              <div class="avatar" role="img" aria-label="Vikram Mehta">VM</div>
+              <div>
+                <strong>Vikram Mehta</strong>
+                <span>Mumbai · Sample Review</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <div class="stars" aria-label="5 out of 5 stars">
+              <span class="material-symbols-outlined">star</span><span class="material-symbols-outlined">star</span><span class="material-symbols-outlined">star</span><span class="material-symbols-outlined">star</span><span class="material-symbols-outlined">star</span>
+            </div>
+            <blockquote>"I ordered two handwoven cotton baskets for gifting. The natural texture and sturdy weave exceeded expectations—will definitely shop again."</blockquote>
+            <div class="reviewer">
+              <div class="avatar" role="img" aria-label="Priya Nair">PN</div>
+              <div>
+                <strong>Priya Nair</strong>
+                <span>Kochi · Sample Review</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SECTION 9: Final Call to Action ========== -->
+    <section class="final-cta">
+      <div class="container">
+        <h2>Let's Keep Handmade Traditions Alive.</h2>
+        <p>Discover meaningful creations, support local talent and become part of a community that celebrates handmade art.</p>
+        <div class="final-actions">
+          <a href="#categories" class="link">Explore Products <span class="material-symbols-outlined">arrow_forward</span></a>
+          <a href="#register" class="btn">Become an Artisan</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========== SECTION 10: Footer ========== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#top" class="logo">
+            <span class="logo-mark" aria-hidden="true">
+              <span class="material-symbols-outlined">palette</span>
+            </span>
+            <span class="logo-text">
+              <strong>Kushalakarma</strong>
+              <span>Handcrafted India</span>
+            </span>
+          </a>
+          <p>An online marketplace connecting local Indian artisans with customers who value authentic, handmade craftsmanship.</p>
+          <div class="socials">
+            <a href="#top" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM17.5 6a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/></svg>
+            </a>
+            <a href="#top" aria-label="Facebook">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.6 1.6-1.6h1.7V4.3c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H7.3V14h2.8v8h3.4z"/></svg>
+            </a>
+            <a href="#top" aria-label="YouTube">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 23.5 12 31 31 0 0 0 23 7.2zM9.8 15.1V8.9l5.8 3.1-5.8 3.1z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h3>Explore</h3>
+          <ul>
+            <li><a href="#top">Home</a></li>
+            <li><a href="#categories">Shop Handicrafts</a></li>
+            <li><a href="#categories">Categories</a></li>
+            <li><a href="#artisans">Meet Our Artisans</a></li>
+            <li><a href="#why">About Us</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Support &amp; Sellers</h3>
+          <ul>
+            <li><a href="#register">Artisan Registration</a></li>
+            <li><a href="#top">Artisan &amp; Customer Login</a></li>
+            <li><a href="#top">Shipping &amp; Delivery</a></li>
+            <li><a href="#top">Returns &amp; Authenticity</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Contact Us</h3>
+          <ul>
+            <li>Email: <a href="mailto:hello@kushalakarma.in">hello@kushalakarma.in</a></li>
+            <li>Phone: <a href="tel:+919876543210">+91 98765 43210</a></li>
+            <li>Studio Hub: Johari Bazaar, Jaipur, Rajasthan</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Kushalakarma. All rights reserved.</span>
+        <nav aria-label="Legal">
+          <a href="#top">Privacy Policy</a>
+          <a href="#top">Terms &amp; Conditions</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ----- Mobile menu toggle -----
+    (function () {
+      var toggle = document.getElementById('menuToggle');
+      var nav = document.getElementById('primaryNav');
+      var icon = toggle.querySelector('.material-symbols-outlined');
+      toggle.addEventListener('click', function () {
+        var open = nav.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        icon.textContent = open ? 'close' : 'menu';
+      });
+      nav.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', function () {
+          nav.classList.remove('open');
+          toggle.setAttribute('aria-expanded', 'false');
+          icon.textContent = 'menu';
+        });
+      });
+    })();
+
+    // ----- Registration form -> Google Apps Script -----
+    // Paste your deployed Apps Script Web app URL below (ends in /exec).
+    var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxjebnzVl5oKPBtEXrgAFKwXARWhSY2F9GFSQpR-bOQgyWDCu3f_B7l2OMhTy_BZUg/exec';
+
+    (function () {
+      var form = document.getElementById('registerForm');
+      var submitBtn = document.getElementById('submitBtn');
+      var status = document.getElementById('formStatus');
+      var nameInput = document.getElementById('name');
+      var emailInput = document.getElementById('email');
+      var phoneInput = document.getElementById('phone');
+
+      function setError(input, errorId, message) {
+        var el = document.getElementById(errorId);
+        el.textContent = message || '';
+        input.classList.toggle('invalid', !!message);
+        return !message;
+      }
+
+      function validate() {
+        var name = nameInput.value.trim();
+        var email = emailInput.value.trim();
+        var phone = phoneInput.value.trim();
+        var ok = true;
+
+        ok = setError(nameInput, 'nameError', name ? '' : 'Please enter your name.') && ok;
+        ok = setError(emailInput, 'emailError',
+          /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? '' : 'Please enter a valid email address.') && ok;
+        ok = setError(phoneInput, 'phoneError',
+          /^[+\d][\d\s\-()]{6,}$/.test(phone) ? '' : 'Please enter a valid phone number.') && ok;
+
+        return ok;
+      }
+
+      function showStatus(type, message) {
+        status.className = 'form-status show ' + type;
+        status.textContent = message;
+      }
+
+      function showSuccess() {
+        showStatus('success', 'Thank you! Your registration has been received. We will be in touch soon.');
+        form.reset();
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Register as an Artisan';
+      }
+
+      function showError() {
+        showStatus('error', 'Something went wrong while sending your details. Please check your connection and try again.');
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Register as an Artisan';
+      }
+
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        status.className = 'form-status';
+        status.textContent = '';
+
+        if (!validate()) return;
+
+        var name = nameInput.value.trim();
+        var email = emailInput.value.trim();
+        var phone = phoneInput.value.trim();
+
+        // Build the URL exactly as required for file:// compatibility.
+        var url = SCRIPT_URL + "?" + new URLSearchParams({ name: name, email: email, phone: phone });
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Submitting...';
+
+        // Opaque response (no-cors): ignore status and body; success = request completed.
+        fetch(url, { method: "GET", mode: "no-cors" })
+          .then(function () { showSuccess(); })
+          .catch(function () { showError(); });
+      });
+    })();
+  </script>
+</body>
+</html>
